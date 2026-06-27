@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nunuy Pay - Mobile Legends: Bang Bang</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-blue: #0056b3;
+      --accent-blue: #0088ff;
+      --light-blue-bg: #f0f6ff;
+      --white: #ffffff;
+      --slate-dark: #1e293b;
+      --slate-light: #64748b;
+      --border-color: #dbeafe;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light-blue-bg);
+      color: var(--slate-dark);
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR LOGO */
+    .navbar-logo-svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    /* HEADER & BANNER */
+    .hero-banner {
+      background: linear-gradient(135deg, #001f3f 0%, #004080 50%, #0088ff 100%);
+      color: var(--white);
+      padding: 60px 0 100px 0;
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 10px 30px rgba(0, 31, 63, 0.2);
+    }
+
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(0, 136, 255, 0.3) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .game-logo {
+      width: 110px;
+      height: 110px;
+    }
+
+    /* FLOATING CONTENT CONTAINER */
+    .main-container {
+      margin-top: -60px;
+      padding-bottom: 80px;
+    }
+
+    /* STEP PANELS */
+    .step-card {
+      background-color: var(--white);
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0, 86, 179, 0.04);
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-card:hover {
+      box-shadow: 0 10px 30px rgba(0, 86, 179, 0.08);
+    }
+
+    .step-badge {
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+      color: var(--white);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+      margin-right: 12px;
+      box-shadow: 0 4px 10px rgba(0, 86, 179, 0.25);
+    }
+
+    .step-title-wrapper {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--light-blue-bg);
+      padding-bottom: 12px;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--slate-dark);
+      margin: 0;
+    }
+
+    /* INPUT FIELDS */
+    .form-control-custom {
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      color: var(--slate-dark);
+      background-color: var(--light-blue-bg);
+    }
+
+    .form-control-custom:focus {
+      background-color: var(--white);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(0, 136, 255, 0.15);
+      outline: none;
+    }
+
+    /* NOMINAL GRID (DIAMOND CARDS) */
+    .nominal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 15px;
+    }
+
+    .nominal-card {
+      background-color: var(--white);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .nominal-card:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 136, 255, 0.1);
+    }
+
+    .nominal-card.selected {
+      border-color: var(--primary-blue);
+      background-color: #f7faff;
+      box-shadow: 0 8px 20px rgba(0, 86, 179, 0.15);
+      animation: cardPulse 0.3s ease;
+    }
+
+    .nominal-card.selected::after {
+      content: '\F272';
+      font-family: 'bootstrap-icons';
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      color: var(--primary-blue);
+      font-size: 16px;
+    }
+
+    .diamond-icon {
+      font-size: 26px;
+      color: #3b82f6;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 2px 4px rgba(59, 130, 246, 0.3));
+    }
+
+    .diamond-amount {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--slate-dark);
+      margin-bottom: 4px;
+    }
+
+    .price-text {
+      font-size: 12px;
+      color: var(--slate-light);
+      font-weight: 600;
+    }
+
+    .price-original {
+      text-decoration: line-through;
+      color: #ef4444;
+      font-size: 11px;
+      margin-right: 4px;
+    }
+
+    .price-discounted {
+      color: #10b981;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .discount-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: #ef4444;
+      color: white;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-bottom-right-radius: 8px;
+    }
+
+    /* PAYMENT CARDS */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    .payment-card {
+      background-color: var(--white);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 12px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 80px;
+    }
+
+    .payment-card:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 136, 255, 0.1);
+    }
+
+    .payment-card.selected {
+      border-color: var(--primary-blue);
+      background-color: #f7faff;
+      box-shadow: 0 8px 20px rgba(0, 86, 179, 0.15);
+      animation: cardPulse 0.3s ease;
+    }
+
+    .payment-card.selected::after {
+      content: '\F272';
+      font-family: 'bootstrap-icons';
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      color: var(--primary-blue);
+      font-size: 16px;
+    }
+
+    .payment-logo {
+      height: 32px;
+      max-width: 110px;
+      object-fit: contain;
+      filter: grayscale(20%);
+      transition: filter 0.2s ease;
+    }
+
+    .payment-card:hover .payment-logo, .payment-card.selected .payment-logo {
+      filter: grayscale(0%);
+    }
+
+    /* SVG payment logo inline */
+    .payment-logo-svg {
+      height: 32px;
+      width: auto;
+      max-width: 110px;
+    }
+
+    .payment-price-detail {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--slate-light);
+      margin-top: 6px;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 4px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ACCOUNT PREVIEW PANEL */
+    .account-preview {
+      background-color: var(--light-blue-bg);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+      border-left: 5px solid var(--accent-blue);
+      transition: all 0.4s ease;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    .account-avatar {
+      width: 48px;
+      height: 48px;
+      background-color: var(--white);
+      border: 2px solid var(--accent-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--primary-blue);
+    }
+
+    /* STICKY BOTTOM SUMMARY BAR */
+    .summary-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--white);
+      border-top: 2px solid var(--border-color);
+      box-shadow: 0 -10px 30px rgba(0, 86, 179, 0.08);
+      z-index: 1000;
+      padding: 16px 0;
+      display: none;
+      animation: slideUp 0.3s ease-out forwards;
+    }
+
+    /* MODAL AND RECEIPT */
+    .receipt-paper {
+      background-color: #ffffff;
+      border: 2px dashed #0056b3;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    /* ANIMATIONS KEYFRAMES */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes cardPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .shake-animation { animation: shake 0.4s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .loader-ring {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(0, 136, 255, 0.2);
+      border-radius: 50%;
+      border-top-color: var(--accent-blue);
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+        <!-- Logo Nunuy Pay navbar (SVG inline) -->
+        <svg class="navbar-logo-svg" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="7" fill="#0a1628" stroke="#FFD700" stroke-width="1.5"/>
+          <!-- Diamond -->
+          <polygon points="18,5 28,18 18,31 8,18" fill="#00AAFF"/>
+          <polygon points="18,5 28,18 18,14" fill="rgba(255,255,255,0.35)"/>
+          <polygon points="8,18 18,31 18,22" fill="#003399" fill-opacity="0.5"/>
+          <polygon points="18,5 28,18 18,31 8,18" fill="none" stroke="#00DDFF" stroke-width="0.8"/>
+          <circle cx="18" cy="18" r="2" fill="white" fill-opacity="0.9"/>
+        </svg>
+        Nunuy Pay
+      </a>
+      <div class="d-flex align-items-center gap-3"><button id="theme-toggle" class="btn btn-outline-light btn-sm" onclick="toggleTheme()"><i class="bi bi-moon"></i> Tema</button><div class="dropdown"><button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" id="reportDropdown" data-bs-toggle="dropdown" aria-expanded="false">Report Problem / CS</button><ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="reportDropdown"><li><a class="dropdown-item" href="mailto:support@example.com">Email Support</a></li><li><a class="dropdown-item" href="https://wa.me/6287825481643" target="_blank">WhatsApp</a></li><li><a class="dropdown-item" href="https://www.instagram.com/ibnufthnnn" target="_blank">Instagram</a></li></ul></div></div>
+    </div>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <div class="hero-banner text-center text-md-start">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-2 text-center mb-3 mb-md-0">
+          <!-- Logo Nunuy Pay hero (SVG inline, besar) -->
+          <svg class="game-logo" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+            <rect width="110" height="110" rx="18" fill="#0a1628" stroke="#FFD700" stroke-width="2.5"/>
+            <!-- Corner accents -->
+            <line x1="10" y1="10" x2="26" y2="10" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="10" y1="10" x2="10" y2="26" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="84" y1="10" x2="100" y2="10" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="100" y1="10" x2="100" y2="26" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="10" y1="84" x2="10" y2="100" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="10" y1="100" x2="26" y2="100" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="100" y1="84" x2="100" y2="100" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="84" y1="100" x2="100" y2="100" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Diamond besar -->
+            <defs>
+              <linearGradient id="dg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00EAFF"/>
+                <stop offset="100%" style="stop-color:#0055CC"/>
+              </linearGradient>
+            </defs>
+            <polygon points="55,12 85,46 55,80 25,46" fill="url(#dg)"/>
+            <polygon points="55,12 85,46 55,34" fill="rgba(255,255,255,0.35)"/>
+            <polygon points="25,46 55,80 55,60" fill="#003399" fill-opacity="0.45"/>
+            <polygon points="55,12 85,46 55,80 25,46" fill="none" stroke="#00DDFF" stroke-width="1.2"/>
+            <circle cx="55" cy="46" r="4" fill="white" fill-opacity="0.9"/>
+            <line x1="55" y1="40" x2="55" y2="52" stroke="white" stroke-width="1.2" stroke-opacity="0.7"/>
+            <line x1="49" y1="46" x2="61" y2="46" stroke="white" stroke-width="1.2" stroke-opacity="0.7"/>
+            <!-- Teks NUNUY -->
+            <text x="55" y="93" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="11" font-weight="900" fill="#FFD700" letter-spacing="1.5">NUNUY</text>
+            <text x="55" y="105" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="9" font-weight="900" fill="white" letter-spacing="3">PAY</text>
+          </svg>
+        </div>
+        <div class="col-md-10">
+          <h1 class="fw-bold mb-2">Mobile Legends: Bang Bang</h1>
+          <p class="mb-0 text-white-50">Top Up Diamond Instan, Aman, dan Murah. Diskon Otomatis 20% untuk Pembelian di Atas Rp100.000!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SECTION -->
+  <div class="container main-container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <!-- STEP 1 -->
+        <div class="step-card" id="step-1">
+          <div class="step-title-wrapper">
+            <span class="step-badge">1</span>
+            <h2 class="step-title">Masukkan User ID & Server</h2>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="user-id" class="form-label small fw-bold text-muted">User ID</label>
+              <input type="text" class="form-control form-control-custom" id="user-id" placeholder="Contoh: 12345678" maxlength="12">
+            </div>
+            <div class="col-md-6">
+              <label for="server-id" class="form-label small fw-bold text-muted">Zone ID / Server</label>
+              <input type="text" class="form-control form-control-custom" id="server-id" placeholder="Contoh: 1234" maxlength="6">
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <button class="btn btn-outline-primary px-4 fw-bold rounded-pill" id="btn-check-account" onclick="checkAccount()">
+              <i class="bi bi-search"></i> Periksa ID Akun
+            </button>
+            <span class="small text-muted text-end d-block">Simulasi Akun Moonton terintegrasi.</span>
+          </div>
+          <div class="account-preview d-none" id="account-preview-panel">
+            <div class="d-flex align-items-center gap-3">
+              <div class="account-avatar"><i class="bi bi-person-fill"></i></div>
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2">
+                  <h5 class="fw-bold mb-0 text-primary" id="preview-nickname">SavageHunter_99</h5>
+                  <span class="badge bg-success small"><i class="bi bi-patch-check-fill"></i> Terverifikasi ✓</span>
+                </div>
+                <p class="mb-0 text-muted small mt-1">
+                  Server ID: <strong id="preview-server">1234</strong> •
+                  Level: <span id="preview-level">65</span> •
+                  Rank: <strong class="text-warning" id="preview-rank">Mythical Glory</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-card" id="step-2">
+          <div class="step-title-wrapper">
+            <span class="step-badge">2</span>
+            <h2 class="step-title">Pilih Nominal Diamonds</h2>
+          </div>
+          <div class="nominal-grid" id="diamonds-grid"></div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-card" id="step-3">
+          <div class="step-title-wrapper">
+            <span class="step-badge">3</span>
+            <h2 class="step-title">Pilih Metode Pembayaran</h2>
+          </div>
+          <div class="payment-grid" id="payments-grid"></div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-card" id="step-4">
+          <div class="step-title-wrapper">
+            <span class="step-badge">4</span>
+            <h2 class="step-title">Masukkan Kontak & Konfirmasi</h2>
+          </div>
+          <div class="row g-3 align-items-end">
+            <div class="col-md-8">
+              <label for="whatsapp" class="form-label small fw-bold text-muted">No. WhatsApp Aktif (Untuk Nota Pembelian)</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-2 border-end-0 rounded-start-custom fw-bold">+62</span>
+                <input type="tel" class="form-control form-control-custom rounded-start-0" id="whatsapp" placeholder="8123456789" maxlength="13">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <button class="btn btn-primary w-100 py-2.5 rounded-pill fw-bold" onclick="clickBuy()">
+                <i class="bi bi-cart-plus"></i> Beli Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING SUMMARY BAR -->
+  <div class="summary-bar" id="summary-floating-bar">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div class="d-flex flex-column">
+          <span class="small text-muted fw-bold">Rincian Pembelian:</span>
+          <span class="text-dark small"><strong id="summary-item-name">568 Diamonds</strong> (<strong id="summary-account-name">Belum dicek</strong>)</span>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+          <div class="text-end">
+            <span class="small text-muted fw-bold d-block">Total Pembayaran:</span>
+            <span class="fw-bold fs-4 text-primary" id="summary-total-price">Rp104.000</span>
+          </div>
+          <button class="btn btn-primary px-4 py-2.5 fw-bold rounded-pill" onclick="clickBuy()">
+            Bayar <i class="bi bi-arrow-right-short"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CHECKOUT -->
+  <div class="modal fade" id="checkoutModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fw-bold" id="checkoutModalLabel"><i class="bi bi-wallet2"></i> Konfirmasi Pembayaran</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 bg-light">
+          <div class="card p-3 border-0 shadow-sm mb-3">
+            <h6 class="fw-bold text-primary mb-3"><i class="bi bi-person-circle"></i> Data Akun MLBB</h6>
+            <table class="table table-borderless table-sm mb-0 small text-dark">
+              <tr><td class="text-muted">Username:</td><td class="fw-bold" id="modal-account-name">-</td></tr>
+              <tr><td class="text-muted">ID & Server:</td><td class="fw-bold" id="modal-account-id">-</td></tr>
+              <tr><td class="text-muted">No. WhatsApp:</td><td class="fw-bold" id="modal-whatsapp">-</td></tr>
+            </table>
+          </div>
+          <div class="card p-3 border-0 shadow-sm mb-3">
+            <h6 class="fw-bold text-primary mb-3"><i class="bi bi-box-seam"></i> Rincian Biaya</h6>
+            <table class="table table-borderless table-sm mb-0 small text-dark">
+              <tr><td class="text-muted">Nominal:</td><td class="fw-bold text-end" id="modal-item-name">-</td></tr>
+              <tr><td class="text-muted">Metode Pembayaran:</td><td class="fw-bold text-end" id="modal-payment-name">-</td></tr>
+              <tr><td class="text-muted">Harga Asli:</td><td class="fw-bold text-end" id="modal-price-original">Rp0</td></tr>
+              <tr class="text-danger d-none" id="modal-discount-row">
+                <td class="text-danger">Diskon 20% (>100k):</td>
+                <td class="fw-bold text-end" id="modal-price-discount">-Rp0</td>
+              </tr>
+              <tr class="border-top">
+                <td class="fw-bold text-primary fs-5 pt-2">Total Bayar:</td>
+                <td class="fw-bold text-primary text-end fs-5 pt-2" id="modal-price-total">Rp0</td>
+              </tr>
+            </table>
+          </div>
+          <div class="card p-3 border-0 shadow-sm" id="payment-gateway-panel">
+            <div id="qris-payment-panel" class="text-center d-none">
+              <h6 class="fw-bold text-success mb-2"><i class="bi bi-qr-code"></i> Pindai Kode QRIS</h6>
+              <p class="text-muted small mb-3">Silakan pindai kode QR di bawah untuk simulasi pembayaran otomatis.</p>
+              <div class="bg-white p-3 d-inline-block rounded border mb-3">
+                <img src="nunuypay.image.jpeg" alt="QRIS QR Code" style="width: 200px; height: 150px;">
+              </div>
+              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill" onclick="prosesBayarSukses()">
+                <i class="bi bi-check-circle-fill"></i> Konfirmasi Pembayaran Sukses
+              </button>
+            </div>
+            <div id="bank-payment-panel" class="d-none">
+              <h6 class="fw-bold text-primary mb-3"><i class="bi bi-bank"></i> Petunjuk Transfer Bank</h6>
+              <div class="bg-light p-3 rounded mb-3 text-dark small">
+                <p class="mb-1">Bank: <strong id="bank-name-label">BCA</strong></p>
+                <p class="mb-1">No. Rekening: <strong>1672791833</strong></p>
+                <p class="mb-0">A/N: <strong>Muhammad Ibnu Fathan Jamil</strong></p>
+              </div>
+              <div class="mb-3">
+                <label for="cash-pay-input" class="form-label small fw-bold text-muted">Masukkan Jumlah Transfer Uang Pas</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white fw-bold">Rp</span>
+                  <input type="number" class="form-control fw-bold text-primary" id="cash-pay-input" placeholder="Contoh: 104000">
+                </div>
+                <div class="text-danger small mt-1 d-none" id="payment-cash-warning">Jumlah transfer harus sama persis!</div>
+              </div>
+              <button class="btn btn-primary w-100 fw-bold py-2 rounded-pill" onclick="prosesBayarSukses()">
+                <i class="bi bi-send-fill"></i> Konfirmasi Pengiriman Uang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEIPT MODAL -->
+  <div class="modal fade" id="receiptModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fw-bold" id="receiptModalLabel"><i class="bi bi-check-circle-fill"></i> Pembayaran Berhasil!</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" onclick="resetForm()"></button>
+        </div>
+        <div class="modal-body p-4 bg-light">
+          <div class="receipt-paper p-3 p-md-4">
+            <div class="text-center mb-4">
+              <i class="bi bi-shield-fill-check text-success fs-1"></i>
+              <h4 class="fw-bold mb-0 text-success">Nunuy Pay</h4>
+              <p class="text-muted small mb-0">BBPPVP Web Development PBL Project</p>
+              <p class="text-muted small mb-0">Terima kasih atas pembelian Anda!</p>
+              <div class="border-top border-bottom py-1 my-2 text-muted small">
+                <span>No. Transaksi: </span><strong id="receipt-no" class="text-dark">MLBB-87392</strong><br>
+                <span>Tanggal: </span><span id="receipt-date">27/06/2026 14:30</span>
+              </div>
+            </div>
+            <div class="mb-3">
+              <h6 class="fw-bold text-success border-bottom pb-1 small">DATA AKUN USER</h6>
+              <div class="d-flex justify-content-between small text-dark mb-1"><span>Username (MLBB):</span><span id="receipt-acc-name" class="fw-bold">Lemon</span></div>
+              <div class="d-flex justify-content-between small text-dark mb-1"><span>User ID & Server:</span><span id="receipt-acc-id" class="fw-bold">12345678 (1234)</span></div>
+              <div class="d-flex justify-content-between small text-dark mb-1"><span>Status Akun:</span><span class="badge bg-success">Terverifikasi ✓</span></div>
+            </div>
+            <div class="mb-3">
+              <h6 class="fw-bold text-success border-bottom pb-1 small">PRODUK & PEMBAYARAN</h6>
+              <div class="d-flex justify-content-between small text-dark mb-1"><span>Nominal Diamond:</span><span id="receipt-diamond-amount" class="fw-bold">568 Diamonds</span></div>
+              <div class="d-flex justify-content-between small text-dark mb-1"><span>Metode Pembayaran:</span><span id="receipt-payment" class="fw-bold">QRIS</span></div>
+              <div class="d-flex justify-content-between small text-dark mb-1"><span>No. WhatsApp:</span><span id="receipt-whatsapp" class="fw-bold">+6281234567</span></div>
+            </div>
+            <div class="border-top pt-2">
+              <div class="d-flex justify-content-between small text-muted mb-1"><span>Harga Asli:</span><span id="receipt-original">Rp130.000</span></div>
+              <div class="d-flex justify-content-between small text-danger mb-1 d-none" id="receipt-discount-row">
+                <span>Diskon Otomatis 20%:</span><span id="receipt-discount">-Rp26.000</span>
+              </div>
+              <div class="d-flex justify-content-between fw-bold text-success border-top pt-2 fs-5">
+                <span>Total Akhir:</span><span id="receipt-total">Rp104.000</span>
+              </div>
+            </div>
+            <div class="text-center mt-4 border-top pt-3">
+              <p class="mb-0 text-muted small">✓ Pengisian Diamonds Sedang Diproses Ke Akun Anda</p>
+              <p class="small text-muted font-monospace mt-1" style="font-size: 10px;">Metode: Virtual Payment / Automated Cash</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer bg-light border-0">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="resetForm()">Tutup</button>
+          <button type="button" class="btn btn-success" onclick="window.print()"><i class="bi bi-printer"></i> Cetak Struk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white py-4 mt-5 text-center">
+    <div class="container">
+      <p class="mb-1"><strong>Nunuy Pay</strong> — Website Top Up Mobile Legends: Bang Bang</p>
+      <p class="text-white-50 small mb-3">Tugas Akhir Project Based Learning (PBL) Pengembangan Web BBPPVP</p>
+      <div class="d-flex justify-content-center gap-3 fs-5 mb-3">
+        <a href="#" class="text-white-50 text-decoration-none"><i class="bi bi-globe"></i></a>
+        <a href="#" class="text-white-50 text-decoration-none"><i class="bi bi-github"></i></a>
+        <a href="#" class="text-white-50 text-decoration-none"><i class="bi bi-instagram"></i></a>
+      </div>
+      <p class="footer-copy text-white-50 mb-0" style="font-size: 11px;">© 2026 Nunuy Pay & BBPPVP. Hak cipta dilindungi undang-undang.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // SVG logo inline untuk payment methods (reliable, no broken img)
+    const paymentLogos = {
+      qris: `<svg viewBox="0 0 120 40" class="payment-logo-svg" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="40" rx="6" fill="#E8192C"/>
+        <text x="60" y="27" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="18" font-weight="900" fill="white" letter-spacing="2">QRIS</text>
+      </svg>`,
+      dana: `<svg viewBox="0 0 120 40" class="payment-logo-svg" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="40" rx="6" fill="#118EEA"/>
+        <text x="60" y="27" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="20" font-weight="900" fill="white" letter-spacing="1">DANA</text>
+      </svg>`,
+      gopay: `<svg viewBox="0 0 120 40" class="payment-logo-svg" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="40" rx="6" fill="#00AED6"/>
+        <text x="60" y="27" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="18" font-weight="900" fill="white" letter-spacing="1">GoPay</text>
+      </svg>`,
+      ovo: `<svg viewBox="0 0 120 40" class="payment-logo-svg" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="40" rx="20" fill="#4C3494"/>
+        <text x="60" y="27" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="20" font-weight="900" fill="white" letter-spacing="2">OVO</text>
+      </svg>`,
+      shopeepay: `<svg viewBox="0 0 120 40" class="payment-logo-svg" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="40" rx="6" fill="#EE4D2D"/>
+        <text x="60" y="16" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" font-weight="900" fill="white" letter-spacing="0.5">Shopee</text>
+        <text x="60" y="30" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="white" letter-spacing="0.5">ShopeePay</text>
+      </svg>`,
+      bca: `<svg viewBox="0 0 120 40" class="payment-logo-svg" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="40" rx="6" fill="#003F88"/>
+        <text x="60" y="17" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" font-weight="700" fill="white">Bank Central Asia</text>
+        <text x="60" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="13" font-weight="900" fill="#00A8E0" letter-spacing="2">BCA</text>
+      </svg>`,
+      mandiri: `<svg viewBox="0 0 120 40" class="payment-logo-svg" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="40" rx="6" fill="#003882"/>
+        <text x="60" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#F5A623">Bank</text>
+        <text x="60" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="14" font-weight="900" fill="white" letter-spacing="1">MANDIRI</text>
+      </svg>`
+    };
+
+    const diamondProducts = [
+      { id: 1, amount: 5, label: "5 Diamonds", originalPrice: 1200 },
+      { id: 2, amount: 12, label: "12 Diamonds", originalPrice: 3000 },
+      { id: 3, amount: 50, label: "50 Diamonds", originalPrice: 12000 },
+      { id: 4, amount: 85, label: "85 Diamonds", originalPrice: 20000 },
+      { id: 5, amount: 170, label: "170 Diamonds", originalPrice: 40000 },
+      { id: 6, amount: 296, label: "296 Diamonds", originalPrice: 70000 },
+      { id: 7, amount: 568, label: "568 Diamonds", originalPrice: 130000 },
+      { id: 8, amount: 875, label: "875 Diamonds", originalPrice: 200000 },
+      { id: 9, amount: 2010, label: "2010 Diamonds", originalPrice: 460000 }
+    ];
+
+    const paymentMethods = [
+      { id: 'qris', name: 'QRIS (Semua E-Wallet)', type: 'qris' },
+      { id: 'dana', name: 'DANA E-Wallet', type: 'qris' },
+      { id: 'gopay', name: 'GoPay E-Wallet', type: 'qris' },
+      { id: 'ovo', name: 'OVO E-Wallet', type: 'qris' },
+      { id: 'shopeepay', name: 'ShopeePay', type: 'qris' },
+      { id: 'bca', name: 'Transfer Bank BCA', type: 'bank', bankName: 'BCA' },
+      { id: 'mandiri', name: 'Transfer Bank Mandiri', type: 'bank', bankName: 'Mandiri' }
+    ];
+
+    let userAccount = null;
+    let selectedProduct = null;
+    let selectedPayment = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProducts();
+      renderPayments();
+    });
+
+    function renderProducts() {
+      const grid = document.getElementById('diamonds-grid');
+      let html = '';
+      diamondProducts.forEach(prod => {
+        const hasDiscount = prod.originalPrice >= 100000;
+        const discountPrice = hasDiscount ? prod.originalPrice * 0.8 : prod.originalPrice;
+        html += `
+          <div class="nominal-card" id="product-${prod.id}" onclick="selectProduct(${prod.id})">
+            ${hasDiscount ? `<span class="discount-tag">Diskon 20%</span>` : ''}
+            <div class="diamond-icon"><i class="bi bi-gem"></i></div>
+            <div class="diamond-amount">${prod.amount}</div>
+            <div class="price-text">
+              ${hasDiscount ? `
+                <span class="price-original">Rp${prod.originalPrice.toLocaleString('id-ID')}</span>
+                <span class="price-discounted d-block">Rp${discountPrice.toLocaleString('id-ID')}</span>
+              ` : `<span class="fw-bold text-primary">Rp${prod.originalPrice.toLocaleString('id-ID')}</span>`}
+            </div>
+          </div>`;
+      });
+      grid.innerHTML = html;
+    }
+
+    function renderPayments() {
+      const grid = document.getElementById('payments-grid');
+      let html = '';
+      paymentMethods.forEach(pm => {
+        html += `
+          <div class="payment-card" id="payment-${pm.id}" onclick="selectPayment('${pm.id}')">
+            ${paymentLogos[pm.id] || ''}
+            <div class="payment-price-detail" id="pay-price-${pm.id}">Pilih produk dulu</div>
+          </div>`;
+      });
+      grid.innerHTML = html;
+    }
+
+    function selectProduct(id) {
+      if (selectedProduct) document.getElementById(`product-${selectedProduct.id}`).classList.remove('selected');
+      selectedProduct = diamondProducts.find(p => p.id === id);
+      document.getElementById(`product-${id}`).classList.add('selected');
+      paymentMethods.forEach(pm => {
+        const hasDiscount = selectedProduct.originalPrice >= 100000;
+        const finalPrice = hasDiscount ? selectedProduct.originalPrice * 0.8 : selectedProduct.originalPrice;
+        document.getElementById(`pay-price-${pm.id}`).textContent = `Rp${finalPrice.toLocaleString('id-ID')}`;
+      });
+      updateSummaryBar();
+    }
+
+    function selectPayment(id) {
+      if (selectedPayment) document.getElementById(`payment-${selectedPayment.id}`).classList.remove('selected');
+      selectedPayment = paymentMethods.find(p => p.id === id);
+      document.getElementById(`payment-${id}`).classList.add('selected');
+      updateSummaryBar();
+    }
+
+    function updateSummaryBar() {
+      const bar = document.getElementById('summary-floating-bar');
+      if (selectedProduct && selectedPayment) {
+        bar.style.display = 'block';
+        document.getElementById('summary-item-name').textContent = `${selectedProduct.amount} Diamonds`;
+        document.getElementById('summary-account-name').textContent = userAccount ? userAccount.nickname : "ID belum dicheck";
+        const hasDiscount = selectedProduct.originalPrice >= 100000;
+        const finalPrice = hasDiscount ? selectedProduct.originalPrice * 0.8 : selectedProduct.originalPrice;
+        document.getElementById('summary-total-price').textContent = `Rp${finalPrice.toLocaleString('id-ID')}`;
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+
+    function checkAccount() {
+      const userIdEl = document.getElementById('user-id');
+      const serverIdEl = document.getElementById('server-id');
+      const previewPanel = document.getElementById('account-preview-panel');
+      const checkBtn = document.getElementById('btn-check-account');
+      const userId = userIdEl.value.trim();
+      const serverId = serverIdEl.value.trim();
+
+      if (userId.length < 5 || isNaN(userId)) {
+        userIdEl.classList.add('shake-animation');
+        setTimeout(() => userIdEl.classList.remove('shake-animation'), 400);
+        alert("Mohon masukkan User ID berupa angka yang valid!");
+        return;
+      }
+      if (serverId.length < 3 || isNaN(serverId)) {
+        serverIdEl.classList.add('shake-animation');
+        setTimeout(() => serverIdEl.classList.remove('shake-animation'), 400);
+        alert("Mohon masukkan Zone/Server ID berupa angka yang valid!");
+        return;
+      }
+
+      checkBtn.disabled = true;
+      checkBtn.innerHTML = `<span class="loader-ring me-2"></span> Mencari Akun...`;
+      previewPanel.classList.add('d-none');
+
+      setTimeout(() => {
+        let nickname = "", level = Math.floor(Math.random() * 60) + 30;
+        let ranks = ["Epic V", "Legend III", "Mythic", "Mythical Honor", "Mythical Glory", "Mythic Immortal"];
+        let rank = ranks[Math.floor(Math.random() * ranks.length)];
+
+        if (userId === "12345678" && serverId === "1234") { nickname = "RRQ Lemon"; level = 150; rank = "Mythic Immortal ⭐999"; }
+        else if (userId === "87654321" && serverId === "4321") { nickname = "EVOS Wannn"; level = 120; rank = "Mythical Glory ⭐350"; }
+        else if (userId === "99999999" && serverId === "9999") { nickname = "JessNoLimit"; level = 145; rank = "Mythic Immortal ⭐888"; }
+        else {
+          const prefix = ["Kz","RRQ","EVOS","ONIC","AE","Savage","Hyper","Glory","Exo","Lord","Ruler","King","Queen"];
+          const suffix = ["Slayer","Carry","Booster","GG","Main","Sky","Hunter","Z","X","YT","Tzy"];
+          nickname = `${prefix[Math.floor(Math.random()*prefix.length)]}_${suffix[Math.floor(Math.random()*suffix.length)]}${userId.substring(0,3)}`;
+        }
+
+        userAccount = { userId, serverId, nickname, level, rank };
+        document.getElementById('preview-nickname').textContent = nickname;
+        document.getElementById('preview-server').textContent = serverId;
+        document.getElementById('preview-level').textContent = level;
+        document.getElementById('preview-rank').textContent = rank;
+        previewPanel.classList.remove('d-none');
+        checkBtn.disabled = false;
+        checkBtn.innerHTML = `<i class="bi bi-search"></i> Periksa ID Akun`;
+        updateSummaryBar();
+      }, 1500);
+    }
+
+    function clickBuy() {
+      if (!userAccount) {
+        document.getElementById('step-1').classList.add('shake-animation');
+        setTimeout(() => document.getElementById('step-1').classList.remove('shake-animation'), 400);
+        alert("Silakan isi User ID & Server lalu lakukan 'Periksa ID Akun' terlebih dahulu!");
+        return;
+      }
+      if (!selectedProduct) {
+        document.getElementById('step-2').classList.add('shake-animation');
+        setTimeout(() => document.getElementById('step-2').classList.remove('shake-animation'), 400);
+        alert("Silakan pilih nominal Diamond terlebih dahulu!");
+        return;
+      }
+      if (!selectedPayment) {
+        document.getElementById('step-3').classList.add('shake-animation');
+        setTimeout(() => document.getElementById('step-3').classList.remove('shake-animation'), 400);
+        alert("Silakan pilih Metode Pembayaran terlebih dahulu!");
+        return;
+      }
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      if (whatsapp.length < 9 || isNaN(whatsapp)) {
+        document.getElementById('step-4').classList.add('shake-animation');
+        setTimeout(() => document.getElementById('step-4').classList.remove('shake-animation'), 400);
+        alert("Silakan masukkan Nomor WhatsApp aktif yang valid untuk struk!");
+        return;
+      }
+      bukaCheckoutModal();
+    }
+
+    function bukaCheckoutModal() {
+      const wa = document.getElementById('whatsapp').value.trim();
+      const originalPrice = selectedProduct.originalPrice;
+      const hasDiscount = originalPrice >= 100000;
+      const discountVal = hasDiscount ? originalPrice * 0.2 : 0;
+      const totalPrice = originalPrice - discountVal;
+
+      document.getElementById('modal-account-name').textContent = userAccount.nickname;
+      document.getElementById('modal-account-id').textContent = `${userAccount.userId} (${userAccount.serverId})`;
+      document.getElementById('modal-whatsapp').textContent = `+62 ${wa}`;
+      document.getElementById('modal-item-name').textContent = `${selectedProduct.amount} Diamonds`;
+      document.getElementById('modal-payment-name').textContent = selectedPayment.name;
+      document.getElementById('modal-price-original').textContent = `Rp${originalPrice.toLocaleString('id-ID')}`;
+
+      const discountRow = document.getElementById('modal-discount-row');
+      if (hasDiscount) {
+        discountRow.classList.remove('d-none');
+        document.getElementById('modal-price-discount').textContent = `-Rp${discountVal.toLocaleString('id-ID')}`;
+      } else {
+        discountRow.classList.add('d-none');
+      }
+      document.getElementById('modal-price-total').textContent = `Rp${totalPrice.toLocaleString('id-ID')}`;
+      document.getElementById('modal-price-total').dataset.valTotal = totalPrice;
+
+      const qrisPanel = document.getElementById('qris-payment-panel');
+      const bankPanel = document.getElementById('bank-payment-panel');
+      document.getElementById('payment-cash-warning').classList.add('d-none');
+      document.getElementById('cash-pay-input').value = '';
+
+      if (selectedPayment.type === 'qris') {
+        qrisPanel.classList.remove('d-none');
+        bankPanel.classList.add('d-none');
+      } else {
+        qrisPanel.classList.add('d-none');
+        bankPanel.classList.remove('d-none');
+        document.getElementById('bank-name-label').textContent = selectedPayment.bankName;
+      }
+
+      const modal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+      modal.show();
+    }
+
+    function prosesBayarSukses() {
+      const priceTotal = parseFloat(document.getElementById('modal-price-total').dataset.valTotal);
+      if (selectedPayment.type === 'bank') {
+        const cashInput = parseFloat(document.getElementById('cash-pay-input').value);
+        if (isNaN(cashInput) || cashInput !== priceTotal) {
+          const warning = document.getElementById('payment-cash-warning');
+          warning.classList.remove('d-none');
+          warning.textContent = `Jumlah transfer harus pas sebesar Rp${priceTotal.toLocaleString('id-ID')}!`;
+          return;
+        }
+      }
+
+      const checkoutModal = bootstrap.Modal.getInstance(document.getElementById('checkoutModal'));
+      checkoutModal.hide();
+
+      const wa = document.getElementById('whatsapp').value.trim();
+      const originalPrice = selectedProduct.originalPrice;
+      const hasDiscount = originalPrice >= 100000;
+      const discountVal = hasDiscount ? originalPrice * 0.2 : 0;
+      const totalPrice = originalPrice - discountVal;
+      const randNo = "MLBB-" + Math.floor(10000 + Math.random() * 90000);
+      document.getElementById('receipt-no').textContent = randNo;
+
+      const sekarang = new Date();
+      document.getElementById('receipt-date').textContent =
+        sekarang.getDate().toString().padStart(2,'0') + '/' +
+        (sekarang.getMonth()+1).toString().padStart(2,'0') + '/' +
+        sekarang.getFullYear() + ' ' +
+        sekarang.getHours().toString().padStart(2,'0') + ':' +
+        sekarang.getMinutes().toString().padStart(2,'0');
+
+      document.getElementById('receipt-acc-name').textContent = userAccount.nickname;
+      document.getElementById('receipt-acc-id').textContent = `${userAccount.userId} (${userAccount.serverId})`;
+      document.getElementById('receipt-diamond-amount').textContent = `${selectedProduct.amount} Diamonds`;
+      document.getElementById('receipt-payment').textContent = selectedPayment.name;
+      document.getElementById('receipt-whatsapp').textContent = `+62 ${wa}`;
+      document.getElementById('receipt-original').textContent = `Rp${originalPrice.toLocaleString('id-ID')}`;
+
+      const recDiscountRow = document.getElementById('receipt-discount-row');
+      if (hasDiscount) {
+        recDiscountRow.classList.remove('d-none');
+        document.getElementById('receipt-discount').textContent = `-Rp${discountVal.toLocaleString('id-ID')}`;
+      } else {
+        recDiscountRow.classList.add('d-none');
+      }
+      document.getElementById('receipt-total').textContent = `Rp${totalPrice.toLocaleString('id-ID')}`;
+
+      setTimeout(() => {
+        const receiptModal = new bootstrap.Modal(document.getElementById('receiptModal'));
+        receiptModal.show();
+      }, 400);
+    }
+
+    function resetForm() {
+      if (selectedProduct) { document.getElementById(`product-${selectedProduct.id}`).classList.remove('selected'); selectedProduct = null; }
+      if (selectedPayment) { document.getElementById(`payment-${selectedPayment.id}`).classList.remove('selected'); selectedPayment = null; }
+      userAccount = null;
+      document.getElementById('user-id').value = '';
+      document.getElementById('server-id').value = '';
+      document.getElementById('whatsapp').value = '';
+      document.getElementById('account-preview-panel').classList.add('d-none');
+      paymentMethods.forEach(pm => { document.getElementById(`pay-price-${pm.id}`).textContent = `Pilih produk dulu`; });
+      updateSummaryBar();
+    }
+  </script>
+
+</body>
+</html>
